@@ -22,7 +22,7 @@ export const UserProvider = ({ children }) => {
 
   // Backend URLs (override via environment variables in deploy)
   const NODE_BACKEND_URL = ' https://qgenz-backend.onrender.com' || 'http://localhost:5000'; // Node.js/Express API
-  const PYTHON_AI_URL = import.meta.env.VITE_AI_URL || 'http://localhost:8000';   // Python/Flask AI
+  const PYTHON_AI_URL = 'https://qgenz-ai.onrender.com' || 'http://localhost:8000';   // Python/Flask AI
 
   // Verify token on mount
   useEffect(() => {
