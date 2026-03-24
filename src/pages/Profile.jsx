@@ -1,11 +1,10 @@
 import React from 'react';
-import { useContext } from 'react';
-import { UserContext } from '../context/UserContext';
+import { useUser } from '../context/UserContext';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 
 const Profile = () => {
-  const { user } = useContext(UserContext);
+  const { user } = useUser();
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
