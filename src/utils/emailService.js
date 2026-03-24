@@ -1,71 +1,39 @@
-import sgMail from '@sendgrid/mail';
-
-// Initialize SendGrid with your API key
-sgMail.setApiKey(import.meta.env.VITE_SENDGRID_API_KEY);
+/**
+ * Email Service - Currently disabled (SendGrid removed)
+ * 
+ * This service provides email functionality placeholders.
+ * Email sending is not currently configured in the frontend.
+ * 
+ * Email functionality should be handled by the backend API.
+ */
 
 // Get support email from environment variables
-const SUPPORT_EMAIL = import.meta.env.VITE_SUPPORT_EMAIL || 'your_verified_email@example.com';
+const SUPPORT_EMAIL = import.meta.env.VITE_SUPPORT_EMAIL || 'support@qgenz.com';
 
 export const sendSupportReply = async (to, reply, originalMessage) => {
   try {
-    const msg = {
-      to,
-      from: {
-        email: SUPPORT_EMAIL,
-        name: 'Qgenz Support'
-      },
-      subject: 'Reply to your support request - Qgenz',
-      text: `Dear ${originalMessage.name},\n\nThank you for contacting Qgenz support. Here is our reply to your message:\n\n"${originalMessage.message}"\n\nOur response:\n${reply}\n\nBest regards,\nQgenz Support Team`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #4F46E5;">Qgenz Support Reply</h2>
-          <p>Dear ${originalMessage.name},</p>
-          <p>Thank you for contacting Qgenz support. Here is our reply to your message:</p>
-          <div style="background-color: #f3f4f6; padding: 15px; border-radius: 5px; margin: 15px 0;">
-            <p><strong>Your message:</strong></p>
-            <p>${originalMessage.message}</p>
-          </div>
-          <div style="background-color: #eef2ff; padding: 15px; border-radius: 5px; margin: 15px 0;">
-            <p><strong>Our response:</strong></p>
-            <p>${reply}</p>
-          </div>
-          <p>Best regards,<br>Qgenz Support Team</p>
-        </div>
-      `,
-    };
-
-    await sgMail.send(msg);
-    return { success: true };
+    console.log('[EMAIL] Support reply would be sent to:', to);
+    console.log('[EMAIL] Subject: Reply to your support request - Qgenz');
+    console.log('[EMAIL] Message:', reply);
+    
+    // TODO: Either handle emails through backend API or integrate an email service
+    return { success: true, message: 'Email service disabled - check console logs' };
   } catch (error) {
-    console.error('Error sending email:', error);
+    console.error('Error in support reply handler:', error);
     return { success: false, error: error.message };
   }
 };
 
 export const sendSupportConfirmation = async (to, name) => {
   try {
-    const msg = {
-      to,
-      from: {
-        email: SUPPORT_EMAIL,
-        name: 'Qgenz Support'
-      },
-      subject: 'Support Request Received - Qgenz',
-      text: `Dear ${name},\n\nThank you for contacting Qgenz support. We have received your message and will get back to you as soon as possible.\n\nBest regards,\nQgenz Support Team`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #4F46E5;">Support Request Received</h2>
-          <p>Dear ${name},</p>
-          <p>Thank you for contacting Qgenz support. We have received your message and will get back to you as soon as possible.</p>
-          <p>Best regards,<br>Qgenz Support Team</p>
-        </div>
-      `,
-    };
-
-    await sgMail.send(msg);
-    return { success: true };
+    console.log('[EMAIL] Support confirmation would be sent to:', to);
+    console.log('[EMAIL] Subject: Support Request Received - Qgenz');
+    console.log('[EMAIL] Name:', name);
+    
+    // TODO: Either handle emails through backend API or integrate an email service
+    return { success: true, message: 'Email service disabled - check console logs' };
   } catch (error) {
-    console.error('Error sending confirmation email:', error);
+    console.error('Error in support confirmation handler:', error);
     return { success: false, error: error.message };
   }
 }; 
