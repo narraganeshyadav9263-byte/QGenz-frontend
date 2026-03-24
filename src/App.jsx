@@ -16,6 +16,7 @@ import Support from './pages/Support';
 import Help from './pages/Help';
 import Feedback from './pages/Feedback';
 import AuthCallback from './pages/AuthCallback';
+import Profile from './pages/Profile';
 import AdminLayout from './components/admin/AdminLayout';
 import Dashboard from './pages/admin/Dashboard';
 import Users from './pages/admin/Users';
@@ -62,6 +63,7 @@ function App() {
         {/* User website routes */}
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/user-selection" element={<UserSelection />} />
         <Route path="/hr" element={<HRPage />} />
         <Route path="/jobseeker" element={<JobseekerPage />} />
